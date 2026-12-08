@@ -83,6 +83,12 @@
   @media (max-width: 640px) { .map { height: 300px; } }
   .phone a { color: var(--light); font-weight: 700; text-decoration: none; }
 
+
+  /* Taalkeuze */
+  .lang { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
+  .lang button { font: inherit; font-size: 14px; font-weight: 700; padding: 9px 13px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+  .lang button + button { border-left: 1.5px solid var(--ink); }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
   footer { padding-top: 32px; padding-bottom: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--soft); }
 
   @media (max-width: 640px) {
@@ -97,24 +103,25 @@
 <body>
 
 <header class="wrap">
-  <a href="#" class="logo">Dokter Mast <span>uroloog</span></a>
-  <nav aria-label="Hoofdmenu">
-    <a href="#zorg">Zorg</a>
-    <a href="#over">Wie ben ik</a>
-    <a href="#bezoek">Uw bezoek</a>
-    <a href="https://www.mtc-it4.be/patient/index.html#/appointments/day/bjNkcWkyQmFRMkpDVTRFNndleFgzSzRwRFR3blpLVFROa2xUY3oyd1JUSFpoa29hSHJKcmFOMEg1Zm5tZVdQTw==" class="pill" target="_blank" rel="noopener">Afspraak</a>
+  <a href="#" class="logo">Dokter Mast <span data-i18n="role">uroloog</span></a>
+  <nav aria-label="Menu">
+    <a href="#zorg" data-i18n="nav_care">Zorg</a>
+    <a href="#over" data-i18n="nav_about">Wie ben ik</a>
+    <a href="#bezoek" data-i18n="nav_visit">Uw bezoek</a>
+    <a href="https://www.mtc-it4.be/patient/index.html#/appointments/day/bjNkcWkyQmFRMkpDVTRFNndleFgzSzRwRFR3blpLVFROa2xUY3oyd1JUSFpoa29hSHJKcmFOMEg1Zm5tZVdQTw==" class="pill" target="_blank" rel="noopener" data-i18n="nav_appt">Afspraak</a>
+    <div class="lang" role="group" aria-label="Taal / Langue / Language"><button type="button" data-lang="nl">NL</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button></div>
   </nav>
 </header>
 
 <main>
   <section class="wrap hero">
     <div class="hero-text">
-      <h1>Over gevoelige klachten praat u best in alle rust.</h1>
-      <p class="lead">In mijn praktijk in Hofstade neem ik de tijd om te luisteren, uit te leggen en samen met u de juiste behandeling te kiezen.</p>
-      <a href="https://www.mtc-it4.be/patient/index.html#/appointments/day/bjNkcWkyQmFRMkpDVTRFNndleFgzSzRwRFR3blpLVFROa2xUY3oyd1JUSFpoa29hSHJKcmFOMEg1Zm5tZVdQTw==" class="btn btn-solid" target="_blank" rel="noopener">Maak een afspraak</a>
+      <h1 data-i18n="h1">Over gevoelige klachten praat u best in alle rust.</h1>
+      <p class="lead" data-i18n="lead">In mijn praktijk in Hofstade neem ik de tijd om te luisteren, uit te leggen en samen met u de juiste behandeling te kiezen.</p>
+      <a href="https://www.mtc-it4.be/patient/index.html#/appointments/day/bjNkcWkyQmFRMkpDVTRFNndleFgzSzRwRFR3blpLVFROa2xUY3oyd1JUSFpoa29hSHJKcmFOMEg1Zm5tZVdQTw==" class="btn btn-solid" target="_blank" rel="noopener" data-i18n="cta">Maak een afspraak</a>
     </div>
     <div class="portrait">
-      <img src="portret.jpg" alt="Dr. Philippe Mast, uroloog">
+      <img src="portret.jpg" alt="Dr. Philippe Mast" data-i18n-alt="img_alt">
 
     </div>
   </section>
@@ -122,55 +129,87 @@
   <section id="zorg" class="zorg">
     <div class="wrap">
       <div class="zorg-intro">
-        <h2>Waarmee ik u help</h2>
-        <p>Twijfelt u of uw klacht hier thuishoort? Bel gerust even.</p>
+        <h2 data-i18n="care_h2">Waarmee ik u help</h2>
+        <p data-i18n="care_intro">Twijfelt u of uw klacht hier thuishoort? Bel gerust even.</p>
       </div>
       <div class="zorg-list">
-        <div class="item"><h3>Prostaat</h3><p>Plasklachten, goedaardige vergroting van de prostaat en chronische prostatitis.</p></div>
-        <div class="item"><h3>Nierstenen</h3><p>Van acute pijn tot het voorkomen van nieuwe stenen.</p></div>
-        <div class="item"><h3>Urineverlies</h3><p>Discreet onderzoek en behandeling op maat, zowel bij vrouwen als bij mannen.</p></div>
-        <div class="item"><h3>Infecties</h3><p>Terugkerende blaasontstekingen grondig onderzocht en voorkomen.</p></div>
-        <div class="item"><h3>Kanker opsporen en opvolgen</h3><p>Prostaat, blaas en nieren, in overleg met uw huisarts.</p></div>
+        <div class="item"><h3 data-i18n="prostate_t">Prostaat</h3><p data-i18n="prostate_d">Plasklachten, goedaardige vergroting van de prostaat en chronische prostatitis.</p></div>
+        <div class="item"><h3 data-i18n="stones_t">Nierstenen</h3><p data-i18n="stones_d">Van acute pijn tot het voorkomen van nieuwe stenen.</p></div>
+        <div class="item"><h3 data-i18n="incont_t">Urineverlies</h3><p data-i18n="incont_d">Discreet onderzoek en behandeling op maat, zowel bij vrouwen als bij mannen.</p></div>
+        <div class="item"><h3 data-i18n="infect_t">Infecties</h3><p data-i18n="infect_d">Terugkerende blaasontstekingen grondig onderzocht en voorkomen.</p></div>
+        <div class="item"><h3 data-i18n="cancer_t">Kanker opsporen en opvolgen</h3><p data-i18n="cancer_d">Prostaat, blaas en nieren, in overleg met uw huisarts.</p></div>
       </div>
     </div>
   </section>
 
   <section id="over" class="wrap over">
-    <p class="quote">“Een nauwkeurige diagnose vormt de basis van mijn aanpak, waarbij een gerichte vraagstelling en grondig klinisch onderzoek worden gecombineerd met aangepaste beeldvorming en mijn specifieke echografische expertise.”</p>
-    <p class="bio">Mijn medische opleiding volgde ik aan het UZ Gent en de Radboud Universiteit in Nijmegen (Nederland). Vervolgens specialiseerde ik mij in Bern (Zwitserland), waar ik mij bijzonder toelegde op de behandeling van prostaat- en blaaskanker, met een specifieke expertise in reconstructieve blaaskankerchirurgie en het aanleggen van vervangblazen. Deze internationale opleiding en ervaring vormen de basis van mijn brede medische expertise. In mijn dagelijkse praktijk staan een persoonlijke benadering, wetenschappelijke onderbouwing en kwalitatief hoogstaande patiëntenzorg centraal.</p>
-    <p class="riziv">RIZIV 1-45470-30-450</p>
+    <p class="quote" data-i18n="quote">“Een nauwkeurige diagnose vormt de basis van mijn aanpak, waarbij een gerichte vraagstelling en grondig klinisch onderzoek worden gecombineerd met aangepaste beeldvorming en mijn specifieke echografische expertise.”</p>
+    <p class="bio" data-i18n="bio">Mijn medische opleiding volgde ik aan het UZ Gent en de Radboud Universiteit in Nijmegen (Nederland). Vervolgens specialiseerde ik mij in Bern (Zwitserland), waar ik mij bijzonder toelegde op de behandeling van prostaat- en blaaskanker, met een specifieke expertise in reconstructieve blaaskankerchirurgie en het aanleggen van vervangblazen. Deze internationale opleiding en ervaring vormen de basis van mijn brede medische expertise. In mijn dagelijkse praktijk staan een persoonlijke benadering, wetenschappelijke onderbouwing en kwalitatief hoogstaande patiëntenzorg centraal.</p>
+    <p class="riziv" data-i18n="riziv">RIZIV 1-45470-30-450</p>
   </section>
 
   <section id="bezoek" class="bezoek">
     <div class="wrap">
-      <h2>Uw bezoek</h2>
+      <h2 data-i18n="visit_h2">Uw bezoek</h2>
       <div class="grid">
         <div>
-          <h3>Waar</h3>
+          <h3 data-i18n="where">Waar</h3>
           <p>Tervuursesteenweg 183<br>1981 Hofstade (Zemst)</p>
-          <p><a href="https://www.google.com/maps/search/?api=1&query=Tervuursesteenweg+183+1981+Hofstade" target="_blank" rel="noopener">Route plannen</a></p>
+          <p><a href="https://www.google.com/maps/search/?api=1&query=Tervuursesteenweg+183+1981+Hofstade" target="_blank" rel="noopener" data-i18n="route">Route plannen</a></p>
         </div>
         <div>
-          <h3>Wanneer</h3>
-          <p>Enkel op afspraak</p>
+          <h3 data-i18n="when">Wanneer</h3>
+          <p data-i18n="when_d">Enkel op afspraak</p>
         </div>
         <div>
-          <h3>Meebrengen</h3>
-          <p>Enkel uw identiteitskaart</p>
+          <h3 data-i18n="bring">Meebrengen</h3>
+          <p data-i18n="bring_d">Enkel uw identiteitskaart</p>
         </div>
       </div>
       <div class="actions">
-        <a href="https://www.mtc-it4.be/patient/index.html#/appointments/day/bjNkcWkyQmFRMkpDVTRFNndleFgzSzRwRFR3blpLVFROa2xUY3oyd1JUSFpoa29hSHJKcmFOMEg1Zm5tZVdQTw==" class="btn btn-light" target="_blank" rel="noopener">Online afspraak</a>
-        <p class="phone">Of bel <a href="tel:+3215611563">015/61.15.63</a></p>
+        <a href="https://www.mtc-it4.be/patient/index.html#/appointments/day/bjNkcWkyQmFRMkpDVTRFNndleFgzSzRwRFR3blpLVFROa2xUY3oyd1JUSFpoa29hSHJKcmFOMEg1Zm5tZVdQTw==" class="btn btn-light" target="_blank" rel="noopener" data-i18n="online">Online afspraak</a>
+        <p class="phone"><span data-i18n="call">Of bel</span> <a href="tel:+3215611563">015/61.15.63</a></p>
       </div>
-      <iframe class="map" title="Kaart: Tervuursesteenweg 183, 1981 Hofstade" src="https://www.google.com/maps?q=Tervuursesteenweg+183,+1981+Hofstade&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <iframe class="map" title="Tervuursesteenweg 183, 1981 Hofstade" src="https://www.google.com/maps?q=Tervuursesteenweg+183,+1981+Hofstade&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     </div>
   </section>
 </main>
 
 <footer class="wrap">
-  <span>Dr. Philippe Mast · Uroloog · Hofstade</span>
+  <span>Dr. Philippe Mast · <span data-i18n="role_cap">Uroloog</span> · Hofstade</span>
 </footer>
 
+
+<script>
+(function () {
+  var T = {"nl": {}, "fr": {"title": "Docteur Philippe Mast, urologue à Hofstade", "desc": "Cabinet d'urologie du Dr Philippe Mast à Hofstade (Zemst). Prostate, calculs rénaux, incontinence urinaire, infections et suivi oncologique. Prise de rendez-vous en ligne.", "role": "urologue", "role_cap": "Urologue", "nav_care": "Soins", "nav_about": "Qui suis-je", "nav_visit": "Votre visite", "nav_appt": "Rendez-vous", "h1": "Les plaintes délicates méritent d'être abordées en toute sérénité.", "lead": "Dans mon cabinet à Hofstade, je prends le temps d'écouter, d'expliquer et de choisir avec vous le traitement adapté.", "cta": "Prendre rendez-vous", "img_alt": "Dr Philippe Mast, urologue", "care_h2": "Comment je peux vous aider", "care_intro": "Vous ne savez pas si votre plainte relève de mon domaine ? N'hésitez pas à appeler.", "prostate_t": "Prostate", "prostate_d": "Troubles urinaires, hypertrophie bénigne de la prostate et prostatite chronique.", "stones_t": "Calculs rénaux", "stones_d": "De la douleur aiguë à la prévention de nouveaux calculs.", "incont_t": "Incontinence urinaire", "incont_d": "Examen discret et traitement sur mesure, chez la femme comme chez l'homme.", "infect_t": "Infections", "infect_d": "Cystites récidivantes examinées en profondeur et prévenues.", "cancer_t": "Dépistage et suivi des cancers", "cancer_d": "Prostate, vessie et reins, en concertation avec votre médecin traitant.", "quote": "“Un diagnostic précis est la base de mon approche : une anamnèse ciblée et un examen clinique approfondi, combinés à une imagerie adaptée et à mon expertise spécifique en échographie.”", "bio": "J'ai suivi ma formation médicale à l'UZ Gent et à la Radboud Universiteit de Nimègue (Pays-Bas). Je me suis ensuite spécialisé à Berne (Suisse), où je me suis consacré en particulier au traitement des cancers de la prostate et de la vessie, avec une expertise spécifique en chirurgie reconstructrice du cancer de la vessie et en confection de néovessies. Cette formation et cette expérience internationales constituent la base de ma large expertise médicale. Dans ma pratique quotidienne, une approche personnelle, une démarche scientifique et des soins de grande qualité occupent une place centrale.", "riziv": "INAMI 1-45470-30-450", "visit_h2": "Votre visite", "where": "Où", "route": "Itinéraire", "when": "Quand", "when_d": "Uniquement sur rendez-vous", "bring": "À apporter", "bring_d": "Uniquement votre carte d'identité", "online": "Rendez-vous en ligne", "call": "Ou appelez le"}, "en": {"title": "Dr Philippe Mast, urologist in Hofstade", "desc": "Urology practice of Dr Philippe Mast in Hofstade (Zemst), Belgium. Prostate, kidney stones, urinary incontinence, infections and cancer follow-up. Book an appointment online.", "role": "urologist", "role_cap": "Urologist", "nav_care": "Care", "nav_about": "About me", "nav_visit": "Your visit", "nav_appt": "Appointment", "h1": "Sensitive complaints deserve to be discussed in peace.", "lead": "In my practice in Hofstade, I take the time to listen, to explain and to choose the right treatment together with you.", "cta": "Book an appointment", "img_alt": "Dr Philippe Mast, urologist", "care_h2": "How I can help", "care_intro": "Not sure whether your complaint belongs here? Feel free to call.", "prostate_t": "Prostate", "prostate_d": "Urinary complaints, benign prostate enlargement and chronic prostatitis.", "stones_t": "Kidney stones", "stones_d": "From acute pain to preventing new stones.", "incont_t": "Urinary incontinence", "incont_d": "Discreet examination and tailored treatment, for women and men alike.", "infect_t": "Infections", "infect_d": "Recurrent bladder infections thoroughly investigated and prevented.", "cancer_t": "Cancer screening and follow-up", "cancer_d": "Prostate, bladder and kidneys, in consultation with your GP.", "quote": "“An accurate diagnosis is the foundation of my approach, combining targeted questioning and a thorough clinical examination with appropriate imaging and my specific expertise in ultrasound.”", "bio": "I completed my medical training at Ghent University Hospital (UZ Gent) and Radboud University in Nijmegen (the Netherlands). I then specialised in Bern (Switzerland), where I focused in particular on the treatment of prostate and bladder cancer, with specific expertise in reconstructive bladder cancer surgery and the creation of replacement bladders. This international training and experience form the basis of my broad medical expertise. In my daily practice, a personal approach, a scientific foundation and high quality patient care are central.", "riziv": "RIZIV/INAMI 1-45470-30-450", "visit_h2": "Your visit", "where": "Where", "route": "Get directions", "when": "When", "when_d": "By appointment only", "bring": "What to bring", "bring_d": "Only your identity card", "online": "Book online", "call": "Or call"}};
+  var nodes = document.querySelectorAll('[data-i18n]');
+  var NL = {};
+  nodes.forEach(function (el) { NL[el.getAttribute('data-i18n')] = el.innerHTML; });
+  var img = document.querySelector('[data-i18n-alt]');
+  NL.img_alt = 'Dr. Philippe Mast, uroloog';
+  NL.title = document.title;
+  var meta = document.querySelector('meta[name="description"]');
+  NL.desc = meta.getAttribute('content');
+  T.nl = NL;
+  function set(lang) {
+    var d = T[lang] || NL;
+    nodes.forEach(function (el) { var k = el.getAttribute('data-i18n'); el.innerHTML = d[k] || NL[k]; });
+    img.alt = d.img_alt || NL.img_alt;
+    document.title = d.title || NL.title;
+    meta.setAttribute('content', d.desc || NL.desc);
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+  var lang = new URLSearchParams(location.search).get('lang');
+  if (!T[lang]) { try { lang = localStorage.getItem('lang'); } catch (e) { lang = null; } }
+  if (!T[lang]) { var b = (navigator.language || 'nl').slice(0, 2).toLowerCase(); lang = (b === 'fr' || b === 'en') ? b : 'nl'; }
+  set(lang);
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { set(b.getAttribute('data-lang')); });
+  });
+})();
+</script>
 </body>
 </html>
